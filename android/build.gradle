@@ -14,8 +14,12 @@ buildscript {
 
 rootProject.allprojects {
     repositories {
-        mavenCentral()
         google()
+        maven {
+            url = uri("https://maven.jiguang.cn/nexus/content/repositories/releases/")
+            content { includeGroup "cn.jiguang.sdk" }
+        }
+        mavenCentral()
     }
 }
 
@@ -39,5 +43,5 @@ android {
 
 dependencies {
 //    implementation fileTree(include: '*.aar', dir: 'libs')
-    implementation 'cn.jiguang.sdk:jverification:3.4.8'
+    implementation 'cn.jiguang.sdk:jverification:3.5.1'
 }

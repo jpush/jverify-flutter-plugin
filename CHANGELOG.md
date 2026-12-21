@@ -1,3 +1,6 @@
+## 3.2.1
++ Android：将 JVerification SDK 从 3.4.8 升级至 3.5.1，添加极光官方 Maven 仓库。
+
 ## 3.2.0
 + 新增：支持 HarmonyOS Flutter-OH 插件平台，集成 `@jg/verify` 1.2.2。
 + 新增：初始化、网络检查、取 token、预取号、缓存管理、一键登录、授权页关闭和事件回调的 ArkTS 实现。

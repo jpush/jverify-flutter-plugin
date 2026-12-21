@@ -6,7 +6,7 @@
 
 | 平台 | 原生 SDK | 最低要求 |
 | --- | --- | --- |
-| Android | JVerification Android SDK | 以 Android 工程配置为准 |
+| Android | JVerification Android SDK 3.5.1 | 以 Android 工程配置为准 |
 | iOS | JVerification iOS SDK | iOS 15.0+ |
 | HarmonyOS | `@jg/verify` 1.2.2 | Flutter-OH 3.22.3-ohos、HarmonyOS SDK 5.0.0(12)+ |
 
@@ -14,7 +14,7 @@
 
 ```yaml
 dependencies:
-  jverify: ^3.2.0
+  jverify: ^3.2.1
 ```
 
 开发分支也可直接使用 Git：
@@ -28,6 +28,17 @@ dependencies:
 ```
 
 ## Android
+
+插件已在 `rootProject.allprojects.repositories` 中添加[极光官方 Maven 仓库](https://docs.jiguang.cn/jverification/client/android_guide)。使用项目级仓库的应用无需重复添加。
+
+如果应用通过 `android/settings.gradle` 或 `android/settings.gradle.kts` 优先使用集中管理的仓库，请在已有的 `dependencyResolutionManagement.repositories` 中加入以下配置，保留 `google()` 和 `mavenCentral()`：
+
+```kotlin
+maven {
+    url = uri("https://maven.jiguang.cn/nexus/content/repositories/releases/")
+    content { includeGroup("cn.jiguang.sdk") }
+}
+```
 
 在应用的 `android/app/build.gradle` 中配置应用 AppKey 和 channel：
 
